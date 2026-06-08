@@ -1,4 +1,4 @@
-import React, { useState, useRef, Suspense } from 'react'
+import React, { useState, useRef, Suspense, FC, PropsWithChildren } from 'react'
 import cn from 'classnames'
 import svgExport from 'save-svg-as-png'
 import { getAsset } from './assets'
@@ -22,6 +22,8 @@ import Web3Connector from './components/Web3Connector'
 import Mint from './components/Mint'
 
 import { Web3ReactProvider } from '@web3-react/core'
+import { EthersProviderAdapter } from '@alchemy/aa-ethers'
+
 import Web3 from 'web3'
 
 import useAssets from './useAssets'
@@ -45,8 +47,12 @@ function App() {
     svgExport.saveSvgAsPng(svgElement?.current, 'zenikanard.png')
   }
 
+    const getLibrary: Parameters<typeof Web3ReactProvider>[0]['getLibrary'] = 
+      (provider) => {
+       return new Web3(provider)
+      }
   return (
-    <Web3ReactProvider getLibrary={(provider) => new Web3(provider)}>
+    <Web3ReactProvider getLibrary={getLibrary}>
       <div className={styles.app}>
         <div className={styles.background}></div>
 

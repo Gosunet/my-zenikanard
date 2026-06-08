@@ -5,6 +5,8 @@ import myEpicNft from '../abi/CryptoDuck.json'
 import svgExport from 'save-svg-as-png'
 import { ethers } from 'ethers'
 import axios from 'axios'
+import { AlchemyProvider } from '@alchemy/aa-alchemy'
+import { EthersProviderAdapter } from '@alchemy/aa-ethers'
 
 const uploadSvgToIPFS = async ({
   svg,
@@ -44,7 +46,8 @@ export const Mint: FC<MintProps> = ({ svgRef, setIsLoading }) => {
 
       if (ethereum) {
         // Same stuff again
-        const provider = new ethers.providers.Web3Provider(ethereum)
+        const ethersProviders = new ethers.providers.Web3Provider(ethereum)
+        const provider = EthersProviderAdapter.fromEthersProvider(ethersProviders as any)
         const signer = provider.getSigner()
         const connectedContract = new ethers.Contract(
           CONTRACT_ADDRESS,

@@ -64,6 +64,7 @@ const Web3Connector = () => {
   return (
     <div className={styles.connector}>
       {isUnsupportedChainIdError ? <p>Network change required</p> : null}
+      <button>Easy connect BB</button>
       <Web3WalletButton connect={connect} />
       {active ? <button onClick={disconnect}>Disconnect</button> : null}
     </div>
